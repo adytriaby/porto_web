@@ -26,6 +26,8 @@ const skills = [
   { name: "POSTMAN", icon: SiPostman, color: "#FF6C37" },
   { name: "CLOUDFLARE", icon: SiCloudflare, color: "#F38020" }
 ];
+const skillsRow1 = skills.slice(0, 9);
+const skillsRow2 = skills.slice(9);
 
 const Skills = ({ lang }) => {
   return (
@@ -52,18 +54,32 @@ const Skills = ({ lang }) => {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1, delay: 0.3 }}
-        className="relative w-full flex overflow-x-hidden py-4"
+        className="relative w-full flex flex-col overflow-x-hidden py-4 gap-8 md:gap-12"
       >
         {/* Gradients to fade the edges */}
         <div className="absolute inset-y-0 left-0 w-24 md:w-48 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none"></div>
         <div className="absolute inset-y-0 right-0 w-24 md:w-48 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none"></div>
         
-        {/* Marquee container */}
+        {/* Marquee container 1 */}
         <div className="flex animate-marquee whitespace-nowrap">
-          {/* We duplicate the skills array a few times to ensure seamless infinite scrolling */}
-          {[...skills, ...skills, ...skills].map((skill, index) => (
+          {[...skillsRow1, ...skillsRow1, ...skillsRow1, ...skillsRow1].map((skill, index) => (
             <div 
-              key={index}
+              key={`row1-${index}`}
+              className="mx-8 md:mx-12 flex items-center justify-center gap-4 text-gray-400 hover:text-white transition-colors duration-300 cursor-default group"
+            >
+              <skill.icon className="w-8 h-8 md:w-10 md:h-10 opacity-70 group-hover:opacity-100 transition-opacity" style={{ color: skill.color === "#000000" || skill.color === "#232F3E" ? "inherit" : skill.color }} />
+              <span className="text-xl md:text-2xl font-bold tracking-widest uppercase">
+                {skill.name}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Marquee container 2 */}
+        <div className="flex animate-marquee-reverse whitespace-nowrap">
+          {[...skillsRow2, ...skillsRow2, ...skillsRow2, ...skillsRow2].map((skill, index) => (
+            <div 
+              key={`row2-${index}`}
               className="mx-8 md:mx-12 flex items-center justify-center gap-4 text-gray-400 hover:text-white transition-colors duration-300 cursor-default group"
             >
               <skill.icon className="w-8 h-8 md:w-10 md:h-10 opacity-70 group-hover:opacity-100 transition-opacity" style={{ color: skill.color === "#000000" || skill.color === "#232F3E" ? "inherit" : skill.color }} />

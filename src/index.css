@@ -5,6 +5,13 @@
 @theme {
   --animate-marquee: marquee 30s linear infinite;
   --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spray: spray 2s ease-out forwards;
+  --animate-drip: drip 3s ease-in forwards;
+  --animate-flicker: flicker 2s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-spray-in: spray-in 0.8s ease-out forwards;
   
   @keyframes marquee {
     0% { transform: translateX(0%); }
@@ -15,16 +22,196 @@
     0% { transform: translateX(-50%); }
     100% { transform: translateX(0%); }
   }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes spray {
+    0% { opacity: 0; transform: scale(0.3); filter: blur(20px); }
+    60% { opacity: 0.8; transform: scale(1.1); filter: blur(2px); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+  }
+
+  @keyframes drip {
+    0% { height: 0; opacity: 0; }
+    30% { opacity: 1; }
+    100% { height: 40px; opacity: 0.6; }
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+    52% { opacity: 1; }
+    54% { opacity: 0.7; }
+    56% { opacity: 1; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      text-shadow: 0 0 10px rgba(0, 136, 255, 0.5), 0 0 20px rgba(0, 136, 255, 0.3); 
+    }
+    50% { 
+      text-shadow: 0 0 20px rgba(0, 136, 255, 0.8), 0 0 40px rgba(0, 136, 255, 0.5), 0 0 60px rgba(0, 136, 255, 0.2); 
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+    20%, 40%, 60%, 80% { transform: translateX(2px); }
+  }
+
+  @keyframes spray-in {
+    0% { 
+      opacity: 0; 
+      transform: scale(0.5) rotate(-5deg); 
+      filter: blur(10px); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: scale(1) rotate(0deg); 
+      filter: blur(0px); 
+    }
+  }
 }
 
 @layer base {
   body {
     @apply bg-black text-white transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
   }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Graffiti font utilities */
+.font-graffiti {
+  font-family: 'Permanent Marker', cursive;
+}
+
+.font-graffiti-display {
+  font-family: 'Bungee Shade', cursive;
+}
+
+.font-spray {
+  font-family: 'Rubik Spray Paint', cursive;
+}
+
+/* Neon blue glow text */
+.text-glow-blue {
+  text-shadow: 
+    0 0 7px rgba(0, 136, 255, 0.6),
+    0 0 10px rgba(0, 136, 255, 0.4),
+    0 0 21px rgba(0, 136, 255, 0.3),
+    0 0 42px rgba(0, 100, 255, 0.2);
+}
+
+.text-glow-blue-strong {
+  text-shadow: 
+    0 0 7px rgba(0, 136, 255, 0.9),
+    0 0 15px rgba(0, 136, 255, 0.6),
+    0 0 30px rgba(0, 136, 255, 0.4),
+    0 0 60px rgba(0, 100, 255, 0.3),
+    0 0 80px rgba(0, 100, 255, 0.1);
+}
+
+/* Blue neon box shadow */
+.glow-border-blue {
+  box-shadow: 
+    0 0 5px rgba(0, 136, 255, 0.3),
+    0 0 15px rgba(0, 136, 255, 0.15),
+    inset 0 0 5px rgba(0, 136, 255, 0.05);
+}
+
+.glow-border-blue-hover:hover {
+  box-shadow: 
+    0 0 10px rgba(0, 136, 255, 0.5),
+    0 0 30px rgba(0, 136, 255, 0.25),
+    inset 0 0 10px rgba(0, 136, 255, 0.1);
+}
+
+/* Spray paint splatter effect */
+.spray-dot {
+  position: relative;
+}
+
+.spray-dot::before,
+.spray-dot::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 136, 255, 0.3);
+  pointer-events: none;
+}
+
+.spray-dot::before {
+  width: 6px;
+  height: 6px;
+  top: -8px;
+  right: -4px;
+}
+
+.spray-dot::after {
+  width: 4px;
+  height: 4px;
+  bottom: -6px;
+  left: -3px;
+}
+
+/* Graffiti underline */
+.graffiti-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.graffiti-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: -5%;
+  width: 110%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #0088ff, #00d4ff, #0088ff, transparent);
+  border-radius: 2px;
+  transform: skewX(-12deg);
+}
+
+/* Paint drip decoration */
+.paint-drip {
+  position: relative;
+}
+
+.paint-drip::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  width: 3px;
+  background: linear-gradient(to bottom, #0088ff, transparent);
+  border-radius: 0 0 3px 3px;
+  animation: drip 3s ease-in forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0088ff, #004488);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00aaff, #0066cc);
 }
 
 /* Hide scrollbar for marquee */
@@ -34,4 +221,32 @@ html {
 .no-scrollbar {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+}
+
+/* Noise overlay texture */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Brick wall texture overlay */
+.brick-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 60px 30px;
+  pointer-events: none;
 }

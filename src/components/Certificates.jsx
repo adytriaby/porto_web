@@ -18,7 +18,7 @@ const certificates = [
   }
 ];
 
-const Certificates = () => {
+const Certificates = ({ lang }) => {
   return (
     <section id="certificates" className="py-28 bg-black border-b border-blue-500/10 relative overflow-hidden noise-overlay">
       
@@ -38,10 +38,10 @@ const Certificates = () => {
           <div className="inline-block px-5 py-1.5 rounded-full border border-blue-500/25 text-blue-400/70 text-xs font-semibold tracking-[0.3em] uppercase mb-5 glow-border-blue"
                style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            // Achievements
+            {lang === 'en' ? '// Achievements' : '// Pencapaian'}
           </div>
           <h2 className="font-graffiti text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 text-glow-blue-strong">
-            CERTIFICATES
+            {lang === 'en' ? 'CERTIFICATES' : 'SERTIFIKAT'}
           </h2>
         </motion.div>
 
@@ -76,14 +76,14 @@ const Certificates = () => {
                   {cert.issuer}
                 </p>
                 <p className="text-sm text-gray-600 mb-6" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  Issued: {cert.date}
+                  {lang === 'en' ? 'Issued' : 'Diterbitkan'}: {cert.date}
                 </p>
                 <a
                   href={cert.link}
                   className="inline-flex items-center gap-2 text-blue-400 hover:text-cyan-300 font-semibold text-sm transition-all duration-300 group/link"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  View Certificate <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
+                  {lang === 'en' ? 'View Certificate' : 'Lihat Sertifikat'}{' '}<ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
                 </a>
               </div>
             </motion.div>

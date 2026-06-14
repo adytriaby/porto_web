@@ -4,35 +4,47 @@ import { ExternalLink } from 'lucide-react';
 const projects = [
   {
     title: "Website NCS Laboratory",
-    description: "Company profile and laboratory information system with booking features.",
+    description: {
+      en: "Company profile and laboratory information system with booking features.",
+      id: "Company profile dan sistem informasi laboratorium dengan fitur pemesanan."
+    },
     tech: ["Laravel", "Tailwind CSS", "MySQL"],
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
     demoLink: "#"
   },
   {
     title: "Sistem Rekomendasi Cafe",
-    description: "A recommendation system for cafes based on user preferences and location.",
+    description: {
+      en: "A recommendation system for cafes based on user preferences and location.",
+      id: "Sistem rekomendasi kafe berdasarkan preferensi pengguna dan lokasi."
+    },
     tech: ["React.js", "Laravel API", "PostgreSQL"],
     image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80",
     demoLink: "#"
   },
   {
     title: "Admin Panel Laravel Filament",
-    description: "Comprehensive admin dashboard for managing complex data relations.",
+    description: {
+      en: "Comprehensive admin dashboard for managing complex data relations.",
+      id: "Dashboard admin komprehensif untuk mengelola relasi data yang kompleks."
+    },
     tech: ["Laravel Filament", "Livewire", "Alpine.js"],
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
     demoLink: "#"
   },
   {
     title: "Portfolio Website",
-    description: "Modern graffiti-styled personal portfolio website.",
+    description: {
+      en: "Modern graffiti-styled personal portfolio website.",
+      id: "Website portfolio pribadi dengan gaya grafiti modern."
+    },
     tech: ["React.js", "Tailwind CSS", "Framer Motion"],
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
     demoLink: "#"
   }
 ];
 
-const Projects = () => {
+const Projects = ({ lang }) => {
   return (
     <section id="projects" className="py-28 bg-black border-b border-blue-500/10 relative overflow-hidden noise-overlay">
       
@@ -53,10 +65,10 @@ const Projects = () => {
           <div className="inline-block px-5 py-1.5 rounded-full border border-blue-500/25 text-blue-400/70 text-xs font-semibold tracking-[0.3em] uppercase mb-5 glow-border-blue"
                style={{ fontFamily: "'Inter', sans-serif" }}
           >
-            // Showcase
+            {lang === 'en' ? '// Showcase' : '// Portofolio'}
           </div>
           <h2 className="font-graffiti text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 text-glow-blue-strong">
-            PROJECTS
+            {lang === 'en' ? 'PROJECTS' : 'PROYEK'}
           </h2>
         </motion.div>
 
@@ -93,7 +105,7 @@ const Projects = () => {
                   {project.title}
                 </h3>
                 <p className="text-gray-400 mb-6 h-12" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  {project.description}
+                  {project.description[lang] || project.description.en}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-8">
                   {project.tech.map((t) => (
@@ -111,7 +123,7 @@ const Projects = () => {
                   className="inline-flex items-center gap-2 text-blue-400 font-semibold hover:text-cyan-300 transition-colors duration-300 group/link"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  Live Demo 
+                  {lang === 'en' ? 'Live Demo' : 'Lihat Demo'}{' '}
                   <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
                 </a>
               </div>

@@ -82,7 +82,7 @@ const About = ({ lang }) => {
             <p className="text-gray-400 leading-relaxed text-lg font-light mb-6" style={{ fontFamily: "'Inter', sans-serif" }}>
               {lang === 'en' ? (
                 <>
-                  I am <strong className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">ADYTRIA BAYU RAMADANI</strong> <span className="text-blue-300 font-semibold">Mahasiswa dan Developer</span> focused on building modern web applications. 
+                  I am <strong className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">ADYTRIA BAYU RAMADANI</strong>, <span className="text-blue-300 font-semibold">a student and developer</span> focused on building modern web applications. 
                   I specialize in using <span className="text-blue-400 font-semibold">Laravel</span>, <span className="text-cyan-400 font-semibold">React.js</span>, and <span className="text-blue-300 font-semibold">Tailwind CSS</span> to create efficient, responsive, and aesthetic digital solutions.
                 </>
               ) : (

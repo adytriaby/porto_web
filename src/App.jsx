@@ -44,7 +44,7 @@ function App() {
                   PORTFOLIO.
                 </p>
                 <p className="text-gray-600 text-sm tracking-widest uppercase" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  &copy; {new Date().getFullYear()} ADYTRIA BAYU RAMADANI. ALL RIGHTS RESERVED.
+                  &copy; {new Date().getFullYear()} ADYTRIA BAYU RAMADANI. {lang === 'en' ? 'ALL RIGHTS RESERVED.' : 'HAK CIPTA DILINDUNGI.'}
                 </p>
                 
                 {/* Decorative line */}

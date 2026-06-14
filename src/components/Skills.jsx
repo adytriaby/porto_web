@@ -52,7 +52,7 @@ const Skills = ({ lang }) => {
             {lang === 'en' ? '// Tech Stack' : '// Teknologi'}
           </div>
           <h2 className="font-graffiti text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 text-glow-blue-strong">
-            SKILLS
+            {lang === 'en' ? 'SKILLS' : 'KEAHLIAN'}
           </h2>
         </motion.div>
       </div>
